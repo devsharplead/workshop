@@ -23,7 +23,7 @@ Backend (from `src/AgentWorkshop/`):
 
 ```bash
 dotnet build
-dotnet run --urls http://localhost:5000
+dotnet run --project AgentWorkshop --urls http://localhost:5000
 ```
 
 Frontend (from `src/order-agent-chat-ui/`):
