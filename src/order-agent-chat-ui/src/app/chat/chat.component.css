@@ -1,0 +1,126 @@
+:host {
+  display: block;
+  min-height: 100dvh;
+}
+
+.chat-shell {
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(ellipse at 50% -18%, rgba(224, 231, 255, 0.72), transparent 49%),
+    #f7f8fc;
+}
+
+.brand-mark,
+.assistant-avatar,
+.send-button {
+  background: linear-gradient(145deg, #7167f5 0%, #5145d8 100%);
+}
+
+.online-dot {
+  width: 7px;
+  height: 7px;
+  display: inline-block;
+  border-radius: 999px;
+  background: #22c58b;
+  box-shadow: 0 0 0 3px rgba(34, 197, 139, 0.12);
+}
+
+.messages-area {
+  min-height: 220px;
+  scrollbar-width: thin;
+  scrollbar-color: #d7dbea transparent;
+  scroll-behavior: smooth;
+}
+
+.message-row {
+  animation: message-in 260ms ease-out both;
+}
+
+.user-row {
+  flex-direction: row-reverse;
+}
+
+.user-row > div:last-child {
+  text-align: right;
+}
+
+.assistant-bubble {
+  color: #384258;
+  background: #fff;
+  border: 1px solid #e8ebf3;
+  border-radius: 5px 19px 19px 19px;
+  box-shadow: 0 3px 14px rgba(34, 46, 85, 0.035);
+}
+
+.user-bubble {
+  color: #fff;
+  background: linear-gradient(145deg, #6259e9, #5147d2);
+  border: 1px solid rgba(81, 71, 210, 0.15);
+  border-radius: 19px 5px 19px 19px;
+  box-shadow: 0 5px 16px rgba(81, 71, 210, 0.13);
+}
+
+.user-avatar {
+  background: #e9ebf4;
+  border: 1px solid #dfe3ef;
+}
+
+.typing-bubble {
+  border-radius: 5px 18px 18px 18px;
+}
+
+.typing-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #8884db;
+  animation: typing 1.15s ease-in-out infinite;
+}
+
+.typing-dot:nth-child(2) { animation-delay: 150ms; }
+.typing-dot:nth-child(3) { animation-delay: 300ms; }
+
+.button-spinner {
+  width: 17px;
+  height: 17px;
+  border: 2px solid rgba(255,255,255,.35);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 700ms linear infinite;
+}
+
+.message-input {
+  direction: rtl;
+  text-align: right;
+  field-sizing: content;
+}
+
+.message-input:focus {
+  outline: none;
+}
+
+@keyframes typing {
+  0%, 60%, 100% { transform: translateY(0); opacity: .48; }
+  30% { transform: translateY(-4px); opacity: 1; }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes message-in {
+  from { opacity: 0; transform: translateY(7px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 640px) {
+  .messages-area {
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
+  }
+
+  .composer-footer {
+    background: linear-gradient(to top, #f7f8fc 82%, rgba(247,248,252,0));
+  }
+}

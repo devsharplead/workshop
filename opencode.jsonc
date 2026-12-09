@@ -1,0 +1,53 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+
+  // Do not watch build output or dependencies.
+  "watcher": {
+    "ignore": [
+      "**/bin/**",
+      "**/obj/**",
+      "**/node_modules/**",
+      "**/dist/**",
+      "**/.angular/**"
+    ]
+  },
+
+  // Rules are evaluated in order; the last match wins.
+  "permissions": [
+    // Never read local secrets.
+    { "action": "read", "resource": "*appsettings.Development.json", "effect": "deny" },
+    { "action": "read", "resource": "*.env", "effect": "deny" },
+    { "action": "read", "resource": "*.env.*", "effect": "deny" },
+    { "action": "read", "resource": "*.env.example", "effect": "allow" },
+
+    // Never edit generated output.
+    { "action": "edit", "resource": "**/bin/**", "effect": "deny" },
+    { "action": "edit", "resource": "**/obj/**", "effect": "deny" },
+    { "action": "edit", "resource": "**/node_modules/**", "effect": "deny" },
+    { "action": "edit", "resource": "**/dist/**", "effect": "deny" },
+    { "action": "edit", "resource": "**/.angular/**", "effect": "deny" },
+
+    // Shell: ask by default, then allow common inspection and build commands.
+    { "action": "shell", "resource": "*", "effect": "ask" },
+    { "action": "shell", "resource": "dotnet build *", "effect": "allow" },
+    { "action": "shell", "resource": "dotnet test *", "effect": "allow" },
+    { "action": "shell", "resource": "dotnet restore *", "effect": "allow" },
+    { "action": "shell", "resource": "dotnet format *", "effect": "allow" },
+    { "action": "shell", "resource": "npm run build *", "effect": "allow" },
+    { "action": "shell", "resource": "npm run watch *", "effect": "ask" },
+    { "action": "shell", "resource": "npm install *", "effect": "ask" },
+    { "action": "shell", "resource": "npm ci *", "effect": "ask" },
+    { "action": "shell", "resource": "npx ng *", "effect": "allow" },
+    { "action": "shell", "resource": "git status *", "effect": "allow" },
+    { "action": "shell", "resource": "git diff *", "effect": "allow" },
+    { "action": "shell", "resource": "git log *", "effect": "allow" },
+    { "action": "shell", "resource": "git show *", "effect": "allow" },
+    { "action": "shell", "resource": "git add *", "effect": "allow" },
+    { "action": "shell", "resource": "git commit *", "effect": "ask" },
+    { "action": "shell", "resource": "git push *", "effect": "deny" },
+    { "action": "shell", "resource": "git reset --hard *", "effect": "deny" },
+    { "action": "shell", "resource": "git clean *", "effect": "deny" },
+    { "action": "shell", "resource": "rm -rf *", "effect": "deny" },
+    { "action": "shell", "resource": "Remove-Item * -Recurse *", "effect": "deny" }
+  ]
+}

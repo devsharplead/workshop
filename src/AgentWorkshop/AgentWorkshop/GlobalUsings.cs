@@ -1,0 +1,12 @@
+﻿global using AgentDemo.Configuration;
+global using AgentWorkshop.Data;
+global using AgentWorkshop.Models;
+global using Microsoft.Agents.AI;
+global using AgentDemo.Agents;
+global using OrderAgent.Api.Sessions;
+global using OrderAgent.Api.Tools;
+global using System.Collections.Concurrent;
+global using System.ComponentModel;
+global using Microsoft.Extensions.AI;
+global using OpenAI;
+global using OpenAI.Chat;
