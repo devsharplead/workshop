@@ -11,6 +11,7 @@ import {
 import { FormsModule } from '@angular/forms';
 import { Subscription } from 'rxjs';
 import { ChatService } from '../services/chat.service';
+import { DocumentInfo, DocumentService } from '../services/document.service';
 
 type MessageRole = 'assistant' | 'user';
 
@@ -34,6 +35,7 @@ const MESSAGES_STORAGE_KEY = 'order-agent.messages';
 })
 export class ChatComponent implements AfterViewInit, OnDestroy {
   private readonly chatService = inject(ChatService);
+  private readonly documentService = inject(DocumentService);
   private requestSubscription?: Subscription;
 
   @ViewChild('messagesContainer')
@@ -42,6 +44,9 @@ export class ChatComponent implements AfterViewInit, OnDestroy {
   readonly isSending = signal(false);
   readonly errorMessage = signal<string | null>(null);
   readonly messages = signal<ChatMessage[]>(this.loadMessages());
+  readonly documents = signal<DocumentInfo[]>([]);
+  readonly isUploading = signal(false);
+  readonly documentError = signal<string | null>(null);
 
   draft = '';
   private sessionId: string | null = this.loadSessionId();
@@ -54,6 +59,7 @@ export class ChatComponent implements AfterViewInit, OnDestroy {
 
   ngAfterViewInit(): void {
     this.scrollToBottom();
+    this.loadDocuments();
   }
 
   ngOnDestroy(): void {
@@ -125,6 +131,65 @@ export class ChatComponent implements AfterViewInit, OnDestroy {
     this.messages.set([this.welcomeMessage()]);
     this.persistMessages();
     this.scrollToBottom();
+  }
+
+  loadDocuments(): void {
+    this.documentService.list().subscribe({
+      next: documents => this.documents.set(documents),
+      error: error => {
+        console.error('Could not load knowledge base documents.', error);
+        this.documentError.set('دریافت فهرست اسناد ناموفق بود.');
+      }
+    });
+  }
+
+  onFileSelected(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0];
+    if (file) {
+      this.uploadDocument(file);
+    }
+    input.value = '';
+  }
+
+  uploadDocument(file: File): void {
+    if (this.isUploading()) return;
+
+    if (!file.name.toLowerCase().endsWith('.pdf')) {
+      this.documentError.set('فقط فایل PDF مجاز است.');
+      return;
+    }
+
+    this.documentError.set(null);
+    this.isUploading.set(true);
+
+    this.documentService.upload(file).subscribe({
+      next: document => {
+        this.documents.update(current => [document, ...current]);
+        this.isUploading.set(false);
+      },
+      error: error => {
+        console.error('Could not upload the document.', error);
+        this.documentError.set(
+          error?.error?.error ?? 'بارگذاری سند ناموفق بود. لطفاً دوباره تلاش کن.'
+        );
+        this.isUploading.set(false);
+      }
+    });
+  }
+
+  removeDocument(id: string): void {
+    this.documentService.remove(id).subscribe({
+      next: () => {
+        this.documents.update(current =>
+          current.filter(document => document.id !== id)
+        );
+      },
+      error: error => {
+        console.error('Could not delete the document.', error);
+        this.documentError.set('حذف سند ناموفق بود.');
+      }
+    });
   }
 
   private createMessage(role: MessageRole, text: string): ChatMessage {

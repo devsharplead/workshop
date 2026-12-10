@@ -7,7 +7,8 @@ public static class OrderAgentFactory
 {
     public static AIAgent Create(
         AISettings settings,
-        OrderTools orderTools)
+        OrderTools orderTools,
+        DocumentTools documentTools)
     {
         var clientOptions = new OpenAIClientOptions
         {
@@ -45,6 +46,10 @@ public static class OrderAgentFactory
                  ),
                   AIFunctionFactory.Create(
                      orderTools.GetAllOrders
+                 ),
+
+                 AIFunctionFactory.Create(
+                     documentTools.SearchKnowledgeBase
                  ),
             ]
         );

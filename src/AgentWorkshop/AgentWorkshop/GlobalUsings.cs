@@ -1,6 +1,7 @@
 ﻿global using AgentDemo.Configuration;
 global using AgentWorkshop.Data;
 global using AgentWorkshop.Models;
+global using AgentWorkshop.Services;
 global using Microsoft.Agents.AI;
 global using AgentDemo.Agents;
 global using OrderAgent.Api.Sessions;

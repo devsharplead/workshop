@@ -10,5 +10,7 @@ public class AISettings
 
     public string ChatModel { get; set; } = string.Empty;
 
+    public string EmbeddingModel { get; set; } = "text-embedding-3-small";
+
     public string Instructions { get; set; } = string.Empty;
 }
