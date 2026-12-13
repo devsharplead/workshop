@@ -89,4 +89,11 @@ public sealed class OrderTools
             quantity
         );
     }
+    //[Description("send sms to customer. for sending sms please get Customer Number")]
+    //public void SendSMS(
+    //   [Description("Customer number")]
+    //    string CustomerNumber)
+    //{
+    //    // send sms 
+    //}
 }

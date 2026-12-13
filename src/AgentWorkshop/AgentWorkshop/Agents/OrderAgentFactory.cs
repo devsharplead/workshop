@@ -50,7 +50,8 @@ public static class OrderAgentFactory
 
                  AIFunctionFactory.Create(
                      documentTools.SearchKnowledgeBase
-                 ),
+                 )
+                 
             ]
         );
     }
